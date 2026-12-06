@@ -52,7 +52,7 @@ export async function createSupabaseDb(cfg) {
       async changePassword(password) { chk(await sb.auth.updateUser({ password })); },
     },
     async admin(action, payload = {}) {
-      const { data, error } = await sb.functions.invoke(''clever-responder'', { body: { action, ...payload } });
+      const { data, error } = await sb.functions.invoke(cfg.ADMIN_FUNCTION || 'clever-responder', { body: { action, ...payload } });
       if (error) {
         let msg = error.message;
         try { const b = await error.context.json(); if (b?.error) msg = b.error; } catch { /* ignore */ }
